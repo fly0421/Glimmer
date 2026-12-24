@@ -1,0 +1,110 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>Glimmer</RootNamespace>
+    <AssemblyName>Glimmer</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>2.0.0</Version>
+    <FileVersion>2.0.0.0</FileVersion>
+    <Product>拾光桌</Product>
+    <AssemblyTitle>拾光桌</AssemblyTitle>
+    <Company>Fly</Company>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="app.ico" />
+    <Resource Include="icons\*.ico" />
+    <Resource Include="data\china-divisions.json" />
+    <Resource Include="data\petart\*.png" />
+    <Resource Include="data\mist\*.png" />
+    <Resource Include="data\light\*.png" />
+    <Resource Include="data\ink\*.png" />
+    <Resource Include="data\nebula\*.png" />
+    <Resource Include="data\aurora\*.png" />
+    <Resource Include="data\ripples\*.png" />
+    <Resource Include="data\waterripples\*.png" />
+    <Resource Include="data\neon\*.png" />
+    <Resource Include="data\galaxy\*.png" />
+    <Resource Include="data\bubble\*.png" />
+    <Resource Include="data\dandelion\*.png" />
+    <Resource Include="data\fireworks\*.png" />
+    <Resource Include="data\snow\*.png" />
+    <Resource Include="data\ice\*.png" />
+    <Resource Include="data\snowflakes\*.png" />
+    <Resource Include="data\waterdrops\*.png" />
+    <Resource Include="data\feathers\*.png" />
+    <Resource Include="data\frostwindow\*.png" />
+    <Resource Include="data\lotuspond\*.png" />
+    <Resource Include="data\bluetears\*.png" />
+    <Resource Include="data\underwater\*.png" />
+    <Resource Include="data\goldsand\*.png" />
+    <Resource Include="data\glasslight\*.png" />
+    <Resource Include="data\dewweb\*.png" />
+    <Resource Include="data\bamboo\*.png" />
+    <Resource Include="data\lanterns\*.png" />
+    <Resource Include="data\bloom\*.png" />
+    <Resource Include="data\koi\*.png" />
+    <Resource Include="data\constellation\*.png" />
+    <Resource Include="data\moonflower\*.png" />
+    <Resource Include="data\windchime\*.png" />
+    <Resource Include="data\mistymountains\*.png" />
+    <Resource Include="data\seamoon\*.png" />
+    <Resource Include="data\teasmoke\*.png" />
+    <Resource Include="data\rosestardust\*.png" />
+    <Resource Include="data\glassmarbles\*.png" />
+    <Resource Include="data\paperplanes\*.png" />
+    <Resource Include="data\ringplanets\*.png" />
+    <Resource Include="data\eclipsering\*.png" />
+    <Resource Include="data\coralgarden\*.png" />
+    <Resource Include="data\lavenderfield\*.png" />
+    <Resource Include="data\snowlamp\*.png" />
+    <Resource Include="data\clockwork\*.png" />
+    <Resource Include="data\hourglass\*.png" />
+    <Resource Include="data\foldingfan\*.png" />
+    <Resource Include="data\vinylrecord\*.png" />
+    <Resource Include="data\polarice\*.png" />
+    <Resource Include="data\bokeh\*.png" />
+    <Resource Include="data\rainbow\*.png" />
+    <Resource Include="data\jellyfish\*.png" />
+    <Resource Include="data\matrix\*.png" />
+    <Resource Include="data\ribbons\*.png" />
+    <Resource Include="data\confetti\*.png" />
+    <Resource Include="data\neonrain\*.png" />
+    <Resource Include="data\bongocat\*.png" />
+    <Resource Include="data\wallpapers\*.jpg" />
+    <Resource Include="data\wallpapers\*.png" />
+    <Resource Include="data\wallpaper-thumbs\*.jpg" />
+    <EmbeddedResource Include="data\sounds\*.wav" LogicalName="Glimmer.Audio.%(Filename).wav" />
+    <Content Include="data\sounds\ATTRIBUTION.txt" Link="licenses\ambient-rain.txt"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="data\bongocat\LICENSE.txt" Link="licenses\bongocat-mit.txt"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="data\bongocat\KUROCAT_LICENSE.txt" Link="licenses\kurocat-mit.txt"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="Vortice.Direct3D11" Version="3.8.2" />
+    <PackageReference Include="Vortice.DirectComposition" Version="3.8.2" />
+    <PackageReference Include="Vortice.DXGI" Version="3.8.2" />
+  </ItemGroup>
+
+</Project>

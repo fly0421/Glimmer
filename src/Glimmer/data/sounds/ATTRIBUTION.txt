@@ -1,0 +1,125 @@
+Ambient audio recordings
+
+Rain / rain.wav
+
+Original recording: "rain ambience" by alex36917
+Original source: https://freesound.org/people/alex36917/sounds/524605/
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+License text: https://creativecommons.org/licenses/by/4.0/
+
+Intermediate edited recording: Blanket, edited by Porrumentzio.
+Source: https://github.com/rafaelmardojai/blanket/blob/master/data/resources/sounds/rain.ogg
+Source audio Git blob: 8363fa856dce8c271c08bb136abde73959f6138e
+Credits: https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md
+
+Changes for Glimmer: extracted 35-95 seconds, removed the mean signal offset,
+adjusted level with a soft limiter, applied a 2-second equal-power loop crossfade,
+and converted to 44.1 kHz stereo 16-bit PCM WAV (58-second loop).
+This audio remains under CC BY 4.0; it is separate from the application's code license.
+
+Fireplace / fire.wav
+Original recording: "Fireplace" by ezwa
+Source: https://soundbible.com/1543-Fireplace.html
+License: Public Domain, as listed by the source and Blanket's sound licensing document.
+Intermediate audio: https://github.com/rafaelmardojai/blanket/blob/master/data/resources/sounds/fireplace.ogg
+Source audio Git blob: 10890350b03b3644bc11299637a915a8738faceb
+Changes: extracted 1-24 seconds, adjusted level, removed mean signal offset,
+applied a 1.5-second loop crossfade, and converted to 44.1 kHz stereo PCM WAV.
+
+Water droplets / water.wav
+Original recording: "Water drops.wav" by yurkobb
+Source: https://freesound.org/people/yurkobb/sounds/181890/
+License: CC0 1.0 Universal
+License text: https://creativecommons.org/publicdomain/zero/1.0/
+Source preview: https://cdn.freesound.org/previews/181/181890_2023784-hq.mp3
+Changes: extracted 10-65 seconds, removed mean signal offset, resampled from 48 kHz
+with an anti-alias low-pass filter, adjusted level, applied a 1.5-second loop
+crossfade, and converted to 44.1 kHz stereo PCM WAV.
+
+Wooden wind chimes / chimes.wav
+Original recording: "WOODEN WINDCHIMES.wav" by Alex_hears_things
+Source: https://freesound.org/people/Alex_hears_things/sounds/412416/
+License: CC0 1.0 Universal
+License text: https://creativecommons.org/publicdomain/zero/1.0/
+Source preview: https://cdn.freesound.org/previews/412/412416_2309965-hq.mp3
+Changes: extracted 1-32 seconds, removed mean signal offset, resampled from 48 kHz
+with an anti-alias low-pass filter, adjusted level, applied a 1.5-second loop
+crossfade, and converted to 44.1 kHz stereo PCM WAV.
+
+Nut-shell wind chimes / shell-chimes.wav
+Original recording: "Nutshells touching.wav" by NikoletB
+Source: https://freesound.org/people/NikoletB/sounds/846676/
+License: CC0 1.0 Universal
+License text: https://creativecommons.org/publicdomain/zero/1.0/
+Source preview: https://cdn.freesound.org/previews/846/846676_1856262-hq.mp3
+Changes: extracted 1-38 seconds, removed mean signal offset, resampled from 48 kHz
+with an anti-alias low-pass filter, adjusted level, applied a 1.5-second loop
+crossfade, and converted to 44.1 kHz stereo PCM WAV.
+
+Stream / stream.wav
+Original recording by gluckose
+Source: https://freesound.org/people/gluckose/sounds/333987/
+License: CC0 1.0 Universal
+License text: https://creativecommons.org/publicdomain/zero/1.0/
+Intermediate audio: https://github.com/rafaelmardojai/blanket/blob/master/data/resources/sounds/stream.ogg
+Source audio Git blob: 0c32014af816cbce410634b4c680d4f69b9dba5e
+Changes: extracted 35-95 seconds, adjusted level, removed mean signal offset,
+applied a 1.5-second loop crossfade, and converted to 44.1 kHz stereo PCM WAV.
+
+Nature ambience expansion (8 recordings)
+
+bamboo-wind.wav
+Freesound - Bamboo in the wind by DreamSweetInSeaMajor
+Source: https://freesound.org/people/DreamSweetInSeaMajor/sounds/808163/
+Source preview: https://cdn.freesound.org/previews/808/808163_12367314-hq.mp3
+License: http://creativecommons.org/publicdomain/zero/1.0/
+Changes: extracted 2-52 seconds, removed mean signal offset, adjusted level, resampled with an anti-alias filter where needed, applied a 1.5-second loop crossfade, and converted to 44.1 kHz stereo 16-bit PCM WAV. No synthetic audio layers.
+
+window-rain.wav
+Freesound - rain on window.mp3 by EleAtWitsEnd
+Source: https://freesound.org/people/EleAtWitsEnd/sounds/432237/
+Source preview: https://cdn.freesound.org/previews/432/432237_8142237-hq.mp3
+License: http://creativecommons.org/publicdomain/zero/1.0/
+Changes: extracted 1-45 seconds, removed mean signal offset, adjusted level, resampled with an anti-alias filter where needed, applied a 1.5-second loop crossfade, and converted to 44.1 kHz stereo 16-bit PCM WAV. No synthetic audio layers.
+
+eaves-rain.wav
+Freesound - Rain coming down from roof.wav by BonnyOrbit
+Source: https://freesound.org/people/BonnyOrbit/sounds/645923/
+Source preview: https://cdn.freesound.org/previews/645/645923_5902878-hq.mp3
+License: http://creativecommons.org/publicdomain/zero/1.0/
+Changes: extracted 1-46 seconds, removed mean signal offset, adjusted level, resampled with an anti-alias filter where needed, applied a 1.5-second loop crossfade, and converted to 44.1 kHz stereo 16-bit PCM WAV. No synthetic audio layers.
+
+lake-shore.wav
+Freesound - 200906 Water waves lapping, lake, gentle, close, PEC 9am.flac by TRP
+Source: https://freesound.org/people/TRP/sounds/568819/
+Source preview: https://cdn.freesound.org/previews/568/568819_97550-hq.mp3
+License: http://creativecommons.org/publicdomain/zero/1.0/
+Changes: extracted 10-70 seconds, removed mean signal offset, adjusted level, resampled with an anti-alias filter where needed, applied a 1.5-second loop crossfade, and converted to 44.1 kHz stereo 16-bit PCM WAV. No synthetic audio layers.
+
+distant-thunder.wav
+Freesound - Distant Thunder.wav by Bansemer
+Source: https://freesound.org/people/Bansemer/sounds/648668/
+Source preview: https://cdn.freesound.org/previews/648/648668_341440-hq.mp3
+License: http://creativecommons.org/publicdomain/zero/1.0/
+Changes: extracted 52-112 seconds, removed mean signal offset, adjusted level, resampled with an anti-alias filter where needed, applied a 1.5-second loop crossfade, and converted to 44.1 kHz stereo 16-bit PCM WAV. No synthetic audio layers.
+
+winter-hearth.wav
+Freesound - Fireplace Fire Crackling by RyanKingArt
+Source: https://freesound.org/people/RyanKingArt/sounds/717579/
+Source preview: https://cdn.freesound.org/previews/717/717579_11069322-hq.mp3
+License: http://creativecommons.org/publicdomain/zero/1.0/
+Changes: extracted 1-60 seconds, removed mean signal offset, adjusted level, resampled with an anti-alias filter where needed, applied a 1.5-second loop crossfade, and converted to 44.1 kHz stereo 16-bit PCM WAV. No synthetic audio layers.
+
+morning-courtyard.wav
+Freesound - Morning Birds in a Quiet Urban Garden by WhisperingEarth
+Source: https://freesound.org/people/WhisperingEarth/sounds/798842/
+Source preview: https://cdn.freesound.org/previews/798/798842_17200815-hq.mp3
+License: http://creativecommons.org/publicdomain/zero/1.0/
+Changes: extracted 1-39 seconds, removed mean signal offset, adjusted level, resampled with an anti-alias filter where needed, applied a 1.0-second loop crossfade, and converted to 44.1 kHz stereo 16-bit PCM WAV. No synthetic audio layers.
+
+snow-steps.wav
+Freesound - Footsteps on snow (clean) by xkeril
+Source: https://freesound.org/people/xkeril/sounds/611277/
+Source preview: https://cdn.freesound.org/previews/611/611277_13504080-hq.mp3
+License: http://creativecommons.org/publicdomain/zero/1.0/
+Changes: extracted 1.19-42.69 seconds, removed mean signal offset, adjusted level, resampled with an anti-alias filter where needed, applied a 0.1-second loop crossfade, and converted to 44.1 kHz stereo 16-bit PCM WAV. No synthetic audio layers.

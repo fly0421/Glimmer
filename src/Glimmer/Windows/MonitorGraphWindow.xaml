@@ -1,0 +1,65 @@
+<Window x:Class="Glimmer.Windows.MonitorGraphWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="监控曲线"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Focusable="False"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="Manual"
+        Topmost="True">
+    <Border x:Name="Card" Background="#E60F1115" CornerRadius="10" Padding="10,7"
+            BorderBrush="#553A4355" BorderThickness="1">
+        <Grid>
+        <StackPanel x:Name="SharedChart">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="CpuText" Text="CPU --" FontFamily="Microsoft YaHei UI" FontSize="11"
+                           Foreground="#FF6EA8FE"/>
+                <TextBlock x:Name="MemText" Text="内存 --" FontFamily="Microsoft YaHei UI" FontSize="11"
+                           Foreground="#FF4ADE80" Margin="12,0,0,0"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+            <Grid Width="27" Height="38">
+                <TextBlock x:Name="ScaleTop" Text="100%" FontSize="9" VerticalAlignment="Top"/>
+                <TextBlock x:Name="ScaleBottom" Text="0%" FontSize="9" VerticalAlignment="Bottom"/>
+            </Grid>
+            <Canvas Width="168" Height="38" ClipToBounds="True">
+                <Line x:Name="GridTop" X1="0" Y1="0" X2="168" Y2="0" Stroke="#22FFFFFF" StrokeThickness="1"/>
+                <Line x:Name="GridMid" X1="0" Y1="19" X2="168" Y2="19" Stroke="#22FFFFFF" StrokeThickness="1"/>
+                <Line x:Name="GridBottom" X1="0" Y1="38" X2="168" Y2="38" Stroke="#22FFFFFF" StrokeThickness="1"/>
+                <Polyline x:Name="CpuLine" Stroke="#FF6EA8FE" StrokeThickness="1.6"
+                          StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                <Polyline x:Name="MemLine" Stroke="#FF4ADE80" StrokeThickness="1.6" StrokeDashArray="3,2"
+                          StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+            </Canvas>
+            </StackPanel>
+        </StackPanel>
+        <Grid x:Name="SeparateCharts" Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="65"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock x:Name="SplitCpuText" FontSize="11" VerticalAlignment="Center"/>
+            <TextBlock x:Name="SplitMemText" Grid.Row="1" FontSize="11" VerticalAlignment="Center"/>
+            <Canvas Grid.Column="1" Width="168" Height="24" Margin="0,0,0,5" ClipToBounds="True">
+                <Line x:Name="CpuBaseline" X2="168" Y1="23" Y2="23"/>
+                <Polyline x:Name="SplitCpuLine" StrokeThickness="1.4" StrokeLineJoin="Round"/>
+                <Path x:Name="CpuBars"/>
+            </Canvas>
+            <Canvas Grid.Row="1" Grid.Column="1" Width="168" Height="24" ClipToBounds="True">
+                <Line x:Name="MemBaseline" X2="168" Y1="23" Y2="23"/>
+                <Polyline x:Name="SplitMemLine" StrokeThickness="1.4" StrokeLineJoin="Round"/>
+                <Path x:Name="MemBars"/>
+            </Canvas>
+        </Grid>
+        </Grid>
+    </Border>
+</Window>
