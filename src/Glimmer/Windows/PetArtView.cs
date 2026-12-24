@@ -186,18 +186,6 @@ internal sealed class CatPetView : FrameworkElement
     private static readonly Brush FishFinBrush = MakeBrush("#FFF07F3A");
     private static readonly double[] HeartOffsets = { -0.24, -0.10, 0.08, 0.22, -0.02 };
 
-    // Bongo Cat 经典键盘模式(MIT 授权 PNG 帧)动画状态
-    private static readonly Dictionary<string, BitmapImage> BongoBitmaps = new();
-    private double _bongoLeftAge = 99;
-    private double _bongoRightAge = 99;
-    private double _bongoKeyAge = 99;
-    private double _bongoFaceAge = 99;
-    private int _bongoLeftFrame = -1;
-    private int _bongoRightFrame = -1;
-    private int _bongoKeyFrame = -1;
-    private int _bongoFaceFrame = -1;
-    private bool _bongoGenericLeft;
-
     public CatPetView()
     {
         RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.HighQuality);
@@ -217,9 +205,6 @@ internal sealed class CatPetView : FrameworkElement
             {
                 _pawLeft = 0;
                 _pawRight = 0;
-                _bongoLeftAge = 99;
-                _bongoRightAge = 99;
-                _bongoKeyAge = 99;
             }
             InvalidateVisual();
         }
@@ -289,10 +274,6 @@ internal sealed class CatPetView : FrameworkElement
                 _reach = 0;
                 _bounce = 0;
                 _keyAge = 99;
-                _bongoLeftAge = 99;
-                _bongoRightAge = 99;
-                _bongoKeyAge = 99;
-                _bongoFaceAge = 99;
                 _action = PetAction.None;
                 _walking = false;
             }
@@ -306,7 +287,6 @@ internal sealed class CatPetView : FrameworkElement
         CompanionIdlePhase is > 0 and < 1.0 ||
         _pawLeft > 0.01 || _pawRight > 0.01 || _keyAge < KeyLabelDuration || _reach > 0.01 ||
         _bounce > 0.01 || Math.Abs(_hover - HoverTarget) > 0.01 ||
-        _bongoLeftAge < 1.0 || _bongoRightAge < 1.0 || _bongoKeyAge < 1.0 || _bongoFaceAge < 3.0 ||
         _petAge > 0 || _feedAge > 0 || _speechAge < SpeechDuration || _dragging ||
         _yawnAge > 0 || _dozeAge > 0 || _action != PetAction.None || _walking;
 
@@ -434,8 +414,7 @@ internal sealed class CatPetView : FrameworkElement
     public bool IsIdleCalm =>
         _petAge <= 0 && _feedAge <= 0 && _yawnAge <= 0 && _dozeAge <= 0 &&
         _speechAge >= SpeechDuration && !_dragging && _action == PetAction.None && !_walking &&
-        _pawLeft <= 0.01 && _pawRight <= 0.01 && _keyAge >= 1.2 &&
-        _bongoLeftAge >= 1.0 && _bongoRightAge >= 1.0;
+        _pawLeft <= 0.01 && _pawRight <= 0.01 && _keyAge >= 1.2;
 
     /// <summary>天气联动:下雨撑伞、下雪围围巾。</summary>
     public CatPetWeather Weather
@@ -511,13 +490,6 @@ internal sealed class CatPetView : FrameworkElement
             return;
         }
 
-        if (_skin == CatPetSkin.BongoCat)
-        {
-            PressBongoKey(vk);
-            InvalidateVisual();
-            return;
-        }
-
         if (_nextLeft)
         {
             _pawLeft = 1;
@@ -533,95 +505,8 @@ internal sealed class CatPetView : FrameworkElement
         InvalidateVisual();
     }
 
-    private void PressBongoKey(int vk)
-    {
-        int keyFrame = vk switch
-        {
-            0x11 or 0xA2 or 0xA3 => 0, // Ctrl
-            0x10 or 0xA0 or 0xA1 => 1, // Shift
-            0x20 => 2,                 // Space
-            0x27 => 3,                 // →
-            0x25 => 4,                 // ←
-            0x28 => 5,                 // ↓
-            0x26 => 6,                 // ↑
-            _ => -1,
-        };
-        if (keyFrame >= 0)
-        {
-            _bongoKeyFrame = keyFrame;
-            _bongoKeyAge = 0;
-        }
-
-        bool mappedHand = false;
-        switch (vk)
-        {
-            case 0x57: // W
-                _bongoLeftFrame = 0;
-                _bongoLeftAge = 0;
-                mappedHand = true;
-                break;
-            case 0x41: // A
-                _bongoLeftFrame = 1;
-                _bongoLeftAge = 0;
-                mappedHand = true;
-                break;
-            case 0x53: // S
-                _bongoLeftFrame = 2;
-                _bongoLeftAge = 0;
-                mappedHand = true;
-                break;
-            case 0x44: // D
-                _bongoLeftFrame = 1;
-                _bongoLeftAge = 0;
-                mappedHand = true;
-                break;
-            case 0x28: // ↓
-                _bongoRightFrame = 0;
-                _bongoRightAge = 0;
-                mappedHand = true;
-                break;
-            case 0x25: // ←
-                _bongoRightFrame = 1;
-                _bongoRightAge = 0;
-                mappedHand = true;
-                break;
-            case 0x26: // ↑
-                _bongoRightFrame = 2;
-                _bongoRightAge = 0;
-                mappedHand = true;
-                break;
-            case 0x27: // →
-                _bongoRightFrame = 3;
-                _bongoRightAge = 0;
-                mappedHand = true;
-                break;
-        }
-
-        if (vk is >= 0x61 and <= 0x64)
-        {
-            _bongoFaceFrame = vk - 0x61;
-            _bongoFaceAge = 0;
-        }
-
-        if (!mappedHand && keyFrame < 0 && vk is not (>= 0x61 and <= 0x64))
-        {
-            if (_bongoGenericLeft)
-            {
-                _bongoLeftFrame = 0;
-                _bongoLeftAge = 0;
-            }
-            else
-            {
-                _bongoRightFrame = 0;
-                _bongoRightAge = 0;
-            }
-            _bongoGenericLeft = !_bongoGenericLeft;
-        }
-    }
-
     public void NudgeReach(int direction, double amount)
     {
-        if (_skin == CatPetSkin.BongoCat) return;
         _reachDir = direction >= 0 ? 1 : -1;
         _reach = Math.Max(_reach, Math.Clamp(amount, 0.4, 1.0));
     }
@@ -681,26 +566,6 @@ internal sealed class CatPetView : FrameworkElement
             if (_keyAge < 1.35)
             {
                 _keyAge += dt;
-                changed = true;
-            }
-            if (_bongoLeftAge < 1.0)
-            {
-                _bongoLeftAge += dt;
-                changed = true;
-            }
-            if (_bongoRightAge < 1.0)
-            {
-                _bongoRightAge += dt;
-                changed = true;
-            }
-            if (_bongoKeyAge < 1.0)
-            {
-                _bongoKeyAge += dt;
-                changed = true;
-            }
-            if (_bongoFaceAge < 3.0)
-            {
-                _bongoFaceAge += dt;
                 changed = true;
             }
             if (_action != PetAction.None)
@@ -772,9 +637,6 @@ internal sealed class CatPetView : FrameworkElement
         DrawInteractionOverlay(dc, width, height);
     }
 
-    private static bool IsKuroSkin(CatPetSkin skin) =>
-        skin is CatPetSkin.KuroBlack or CatPetSkin.KuroOrangeWhite or CatPetSkin.KuroShorthair or CatPetSkin.KuroSiamese;
-
     private static readonly Dictionary<string, Brush> DynBrushes = new();
     private static readonly Dictionary<string, Pen> DynPens = new();
 
@@ -806,348 +668,6 @@ internal sealed class CatPetView : FrameworkElement
         Pen pen = MakePen(hex, thickness);
         DynPens[key] = pen;
         return pen;
-    }
-
-    private void DrawKuroCat(DrawingContext dc)
-    {
-        string body, shade, chest, earOuter, earInner, tail, stripe, eye, nose, mouth, whisker, leg, paw;
-        bool headPatch = false, whiteFace = false, mask = false, tailStripes = false, bodyPatch = false, bodyStripes = false;
-        switch (_skin)
-        {
-            case CatPetSkin.KuroOrangeWhite:
-                body = "#FFF2EEE4"; shade = "#FFE7DFD1"; chest = "#FFFFFCF7";
-                earOuter = "#FFD8AA73"; earInner = "#FFF4C7B6"; tail = "#FFD8AA73"; stripe = "#FFA57543";
-                eye = "#FFF2B33D"; nose = "#FFE9A3A8"; mouth = "#FF8D8170"; whisker = "#FF8D8170";
-                leg = "#FFF2EEE4"; paw = "#FFF2EEE4";
-                headPatch = true; tailStripes = true; bodyPatch = true;
-                break;
-            case CatPetSkin.KuroShorthair:
-                body = "#FFC2C5C1"; shade = "#FFADB1AE"; chest = "#FFF2EEE4";
-                earOuter = "#FFC2C5C1"; earInner = "#FFF4C7B6"; tail = "#FFC2C5C1"; stripe = "#FF55595A";
-                eye = "#FFE8C33F"; nose = "#FFE9A3A8"; mouth = "#FF8D8170"; whisker = "#FF8D8170";
-                leg = "#FFF2EEE4"; paw = "#FFF2EEE4";
-                whiteFace = true; tailStripes = true; bodyStripes = true;
-                break;
-            case CatPetSkin.KuroSiamese:
-                body = "#FFF6EFE4"; shade = "#FFE9DAC7"; chest = "#FFFBF7F0";
-                earOuter = "#FF35261F"; earInner = "#FF5D463A"; tail = "#FF35261F"; stripe = "#FF35261F";
-                eye = "#FF8FD0F0"; nose = "#FF241714"; mouth = "#FF8D7867"; whisker = "#FF7A6353";
-                leg = "#FF35261F"; paw = "#FF35261F";
-                mask = true;
-                break;
-            default:
-                body = "#FF161618"; shade = "#FF0D0D10"; chest = "#FF1E1E23";
-                earOuter = "#FF161618"; earInner = "#FF2A2A31"; tail = "#FF161618"; stripe = "#FF2A2A31";
-                eye = "#FFD7F25A"; nose = "#FF2E2E34"; mouth = "#FF9AA0AA"; whisker = "#FFE0E6EB";
-                leg = "#FF161618"; paw = "#FF161618";
-                break;
-        }
-
-        double bob = Math.Sin(_time * 2.0) * 0.7 - _bounce * 1.4;
-        var bodyFill = GradBr(body, shade);
-
-        // 尾巴
-        double sway = Math.Sin(_time * 1.7) * 3.2;
-        var tailGeo = new StreamGeometry();
-        using (StreamGeometryContext ctx = tailGeo.Open())
-        {
-            ctx.BeginFigure(new Point(94, 130), false, false);
-            ctx.BezierTo(new Point(116, 133), new Point(133 + sway, 122), new Point(128 + sway, 103), true, false);
-            ctx.QuadraticBezierTo(new Point(126 + sway, 95), new Point(120 + sway, 98), true, false);
-        }
-        tailGeo.Freeze();
-        dc.DrawGeometry(null, Pn(tail, 10), tailGeo);
-        if (tailStripes)
-        {
-            Pen sp = Pn(stripe, 3.2);
-            dc.DrawLine(sp, new Point(109, 129), new Point(108, 136));
-            dc.DrawLine(sp, new Point(120, 123), new Point(124, 128));
-            dc.DrawLine(sp, new Point(127 + sway, 113), new Point(133 + sway, 114));
-            dc.DrawLine(sp, new Point(128 + sway, 104), new Point(133 + sway, 101));
-        }
-        else if (mask)
-        {
-            // 暹罗猫尾巴纯深色，无条纹
-        }
-
-        // 身体
-        var bodyGeo = new StreamGeometry();
-        using (StreamGeometryContext ctx = bodyGeo.Open())
-        {
-            ctx.BeginFigure(new Point(70, 66), true, true);
-            ctx.BezierTo(new Point(50, 68), new Point(39, 94), new Point(38, 122), true, false);
-            ctx.BezierTo(new Point(37, 137), new Point(50, 144), new Point(70, 144), true, false);
-            ctx.BezierTo(new Point(90, 144), new Point(103, 137), new Point(102, 122), true, false);
-            ctx.BezierTo(new Point(101, 94), new Point(90, 68), new Point(70, 66), true, false);
-        }
-        bodyGeo.Freeze();
-        dc.DrawGeometry(bodyFill, null, bodyGeo);
-
-        dc.PushClip(bodyGeo);
-        if (bodyPatch)
-        {
-            dc.DrawEllipse(Br(earOuter), null, new Point(99, 112), 22, 34);
-            dc.DrawEllipse(Br(chest), null, new Point(62, 104), 17, 38);
-        }
-        if (bodyStripes)
-        {
-            Pen bp = Pn(stripe, 3.4);
-            dc.DrawLine(bp, new Point(41, 96), new Point(48, 104));
-            dc.DrawLine(bp, new Point(39, 108), new Point(46, 115));
-            dc.DrawLine(bp, new Point(99, 96), new Point(92, 104));
-            dc.DrawLine(bp, new Point(101, 108), new Point(94, 115));
-        }
-        dc.Pop();
-
-        // 胸腹浅色
-        dc.DrawEllipse(Br(chest), null, new Point(70, 112), 17, 25);
-        if (mask)
-        {
-            var fade = new LinearGradientBrush(
-                (Color)ColorConverter.ConvertFromString("#FF35261F"),
-                (Color)ColorConverter.ConvertFromString("#0035261F"),
-                new Point(0, 0), new Point(0, 1));
-            fade.Freeze();
-            dc.DrawEllipse(fade, null, new Point(70, 108), 12, 26);
-        }
-
-        // 后脚
-        dc.DrawEllipse(Br(leg), null, new Point(47, 141), 10, 5);
-        dc.DrawEllipse(Br(leg), null, new Point(93, 141), 10, 5);
-
-        // 头部(随鼠标轻微移动/倾斜)
-        dc.PushTransform(new TranslateTransform(_lookX * 2.2, _lookY * 1.2 + bob));
-        dc.PushTransform(new RotateTransform(_lookX * 4.0, 70, 78));
-
-        // 耳朵
-        DrawKuroEar(dc, false, earOuter, earInner, bodyFill);
-        DrawKuroEar(dc, true, earOuter, earInner, bodyFill);
-
-        var headGeo = new EllipseGeometry(new Point(70, 54), 27, 24);
-        dc.DrawGeometry(bodyFill, null, headGeo);
-        dc.PushClip(headGeo);
-        if (headPatch)
-        {
-            dc.DrawEllipse(Br(earOuter), null, new Point(70, 36), 29, 17);
-            dc.DrawEllipse(Br(chest), null, new Point(70, 50), 9, 19);
-            dc.DrawEllipse(Br(chest), null, new Point(70, 64), 19, 13);
-        }
-        if (whiteFace)
-        {
-            dc.DrawEllipse(Br(chest), null, new Point(70, 65), 22, 14);
-            Pen hp = Pn(stripe, 2.8);
-            dc.DrawLine(hp, new Point(61, 34), new Point(62, 42));
-            dc.DrawLine(hp, new Point(70, 32), new Point(70, 41));
-            dc.DrawLine(hp, new Point(79, 34), new Point(78, 42));
-            dc.DrawLine(hp, new Point(44, 57), new Point(51, 59));
-            dc.DrawLine(hp, new Point(96, 57), new Point(89, 59));
-        }
-        if (mask)
-        {
-            var maskBrush = new RadialGradientBrush
-            {
-                Center = new Point(0.5, 0.5),
-                GradientOrigin = new Point(0.5, 0.5),
-                RadiusX = 0.5,
-                RadiusY = 0.5,
-            };
-            maskBrush.GradientStops.Add(new GradientStop((Color)ColorConverter.ConvertFromString("#FF35261F"), 0.0));
-            maskBrush.GradientStops.Add(new GradientStop((Color)ColorConverter.ConvertFromString("#FF35261F"), 0.58));
-            maskBrush.GradientStops.Add(new GradientStop((Color)ColorConverter.ConvertFromString("#0035261F"), 1.0));
-            maskBrush.Freeze();
-            dc.DrawEllipse(maskBrush, null, new Point(70, 59), 24, 17);
-        }
-        dc.Pop();
-
-        // 眼睛
-        if (EyesHappy || EyesClosed)
-        {
-            Pen closed = Pn(eye, 2.4);
-            if (EyesHappy)
-            {
-                dc.DrawGeometry(null, closed, ArcGeometry(new Point(53, 56.5), new Point(59, 50.5), new Point(65, 56.5)));
-                dc.DrawGeometry(null, closed, ArcGeometry(new Point(75, 56.5), new Point(81, 50.5), new Point(87, 56.5)));
-            }
-            else
-            {
-                dc.DrawGeometry(null, closed, ArcGeometry(new Point(53, 54), new Point(59, 58.5), new Point(65, 54)));
-                dc.DrawGeometry(null, closed, ArcGeometry(new Point(75, 54), new Point(81, 58.5), new Point(87, 54)));
-            }
-        }
-        else
-        {
-            DrawKuroEye(dc, 59, 54, eye, body);
-            DrawKuroEye(dc, 81, 54, eye, body);
-        }
-
-        // 鼻子和嘴
-        dc.DrawEllipse(Br(nose), null, new Point(70, 63.5), 2.6, 2.0);
-        Pen mp = Pn(mouth, 1.4);
-        dc.DrawGeometry(null, mp, ArcGeometry(new Point(70, 65.5), new Point(67, 68.5), new Point(64.5, 66.5)));
-        dc.DrawGeometry(null, mp, ArcGeometry(new Point(70, 65.5), new Point(73, 68.5), new Point(75.5, 66.5)));
-
-        // 胡须
-        Pen wp = Pn(whisker, 1.1);
-        dc.DrawLine(wp, new Point(51, 62), new Point(36, 59));
-        dc.DrawLine(wp, new Point(51, 66), new Point(37, 69));
-        dc.DrawLine(wp, new Point(89, 62), new Point(104, 59));
-        dc.DrawLine(wp, new Point(89, 66), new Point(103, 69));
-        dc.Pop();
-        dc.Pop();
-
-        DrawKuroKeyboard(dc, leg, paw);
-
-        if (ShowKeyNames && _keyAge < 1.2 && !string.IsNullOrEmpty(_keyLabel))
-            DrawKuroKeyBubble(dc, _keyLabel, 1.0 - _keyAge / 1.2, _keyAge);
-
-        if (Paused)
-        {
-            DrawText(dc, "z", 104, 10, 11, ZBrush, 0.9);
-            DrawText(dc, "z", 112, 1, 9, ZBrush, 0.75);
-        }
-    }
-
-    private void DrawKuroEar(DrawingContext dc, bool right, string earOuter, string earInner, Brush headFill)
-    {
-        if (right) dc.PushTransform(new ScaleTransform(-1, 1, 70, 0));
-        var ear = new StreamGeometry();
-        using (StreamGeometryContext ctx = ear.Open())
-        {
-            ctx.BeginFigure(new Point(48, 43), true, true);
-            ctx.LineTo(new Point(46, 16), true, false);
-            ctx.QuadraticBezierTo(new Point(50, 17), new Point(65, 33), true, false);
-        }
-        ear.Freeze();
-        dc.DrawGeometry(Br(earOuter), null, ear);
-
-        var inner = new StreamGeometry();
-        using (StreamGeometryContext ctx = inner.Open())
-        {
-            ctx.BeginFigure(new Point(52, 38), true, true);
-            ctx.LineTo(new Point(51, 23), true, false);
-            ctx.QuadraticBezierTo(new Point(54, 24), new Point(61, 33), true, false);
-        }
-        inner.Freeze();
-        dc.DrawGeometry(Br(earInner), null, inner);
-        if (right) dc.Pop();
-    }
-
-    private void DrawKuroEye(DrawingContext dc, double cx, double cy, string eyeHex, string bodyHex)
-    {
-        dc.DrawEllipse(Br(eyeHex), Pn("#33101010", 1.0), new Point(cx, cy), 6.6, 7.6);
-        double px = cx + _lookX * 1.5;
-        double py = cy + _lookY * 1.2;
-        dc.DrawEllipse(Br("#FF141414"), null, new Point(px, py), 2.2, 6.1);
-        dc.DrawEllipse(WhiteBrush, null, new Point(px - 2.4, py - 2.8), 1.9, 1.9);
-        dc.DrawEllipse(WhiteBrush, null, new Point(px + 2.2, py + 2.4), 0.85, 0.85);
-    }
-
-    private void DrawKuroKeyboard(DrawingContext dc, string legHex, string pawHex)
-    {
-        dc.DrawRoundedRectangle(Br("#FF3A3D45"), null, new Rect(14, 127, 112, 18), 4.5, 4.5);
-        var keyBrush = Br("#FFF2F1EC");
-        var accentBrush = Br("#FFF2A93B");
-        var pressBrush = Br("#FFFFD166");
-        int[] accents0 = { 0, 10 };
-        int[] accents1 = { 2, 7 };
-        for (int i = 0; i < 11; i++)
-        {
-            Brush b = Array.IndexOf(accents0, i) >= 0 ? accentBrush : keyBrush;
-            dc.DrawRoundedRectangle(b, null, new Rect(17 + i * 9.2, 129.3, 7.2, 4.8), 1.4, 1.4);
-        }
-        for (int i = 0; i < 10; i++)
-        {
-            Brush b = Array.IndexOf(accents1, i) >= 0 ? accentBrush : keyBrush;
-            if (i == 1 && _pawLeft > 0.25) b = pressBrush;
-            if (i == 6 && _pawRight > 0.25) b = pressBrush;
-            dc.DrawRoundedRectangle(b, null, new Rect(21.6 + i * 9.2, 134.8, 7.2, 4.8), 1.4, 1.4);
-        }
-
-        double leftLift = _pawLeft * 7.5;
-        double rightLift = _pawRight * 7.5;
-        double leftX = 56;
-        double rightX = 84;
-        if (_reach > 0.01)
-        {
-            if (_reachDir < 0) leftX -= _reach * 5;
-            else rightX += _reach * 5;
-        }
-        DrawKuroPaw(dc, 57, 99, leftX, 128 - leftLift, legHex, pawHex);
-        DrawKuroPaw(dc, 83, 99, rightX, 128 - rightLift, legHex, pawHex);
-    }
-
-    private void DrawKuroPaw(DrawingContext dc, double sx, double sy, double px, double py, string legHex, string pawHex)
-    {
-        dc.DrawLine(Pn(legHex, 10.5), new Point(sx, sy), new Point(px, py));
-        dc.DrawEllipse(Br(pawHex), null, new Point(px, py), 7.2, 5.4);
-        Pen toe = Pn("#33000000", 1.1);
-        dc.DrawLine(toe, new Point(px - 2.2, py + 1.4), new Point(px - 2.2, py + 3.8));
-        dc.DrawLine(toe, new Point(px + 2.2, py + 1.4), new Point(px + 2.2, py + 3.8));
-    }
-
-    private void DrawBongoCat(DrawingContext dc, double width, double height)
-    {
-        var full = new Rect(0, 0, width, height);
-        dc.DrawImage(GetBongoBitmap("bg"), full);
-
-        if (_bongoKeyAge < 0.18 && _bongoKeyFrame >= 0)
-            dc.DrawImage(GetBongoBitmap("key_" + _bongoKeyFrame), full);
-
-        if (_bongoRightAge < 0.16 && _bongoRightFrame >= 0)
-            dc.DrawImage(GetBongoBitmap("rh_" + _bongoRightFrame), full);
-        else
-            dc.DrawImage(GetBongoBitmap("rh_up"), full);
-
-        if (_bongoLeftAge < 0.16 && _bongoLeftFrame >= 0)
-            dc.DrawImage(GetBongoBitmap("lh_" + _bongoLeftFrame), full);
-        else
-            dc.DrawImage(GetBongoBitmap("lh_up"), full);
-
-        if (_bongoFaceAge < 2.8 && _bongoFaceFrame >= 0)
-        {
-            double alpha = _bongoFaceAge < 2.4 ? 1.0 : Math.Clamp((2.8 - _bongoFaceAge) / 0.4, 0, 1);
-            dc.PushOpacity(alpha);
-            dc.DrawImage(GetBongoBitmap("face_" + _bongoFaceFrame), full);
-            dc.Pop();
-        }
-
-        if (ShowKeyNames && _keyAge < 1.2 && !string.IsNullOrEmpty(_keyLabel))
-            DrawBongoKeyBubble(dc, _keyLabel, 1.0 - _keyAge / 1.2, _keyAge);
-
-        if (Paused)
-        {
-            DrawText(dc, "z", 10, 6, 11, ZBrush, 0.9);
-            DrawText(dc, "z", 18, 0, 9, ZBrush, 0.75);
-        }
-    }
-
-    private void DrawBongoKeyBubble(DrawingContext dc, string text, double alpha, double age)
-    {
-        double ppd = VisualTreeHelper.GetDpi(this).PixelsPerDip;
-        var formatted = new FormattedText(text, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight,
-            UiTypeface, 12.5, WhiteBrush, ppd);
-        double w = Math.Max(26, formatted.Width + 16);
-        double h = 19;
-        double x = 8;
-        double y = Math.Max(0.5, 6 - age * 4);
-        double opacity = Math.Clamp(alpha * 1.6, 0, 1);
-        dc.PushOpacity(opacity);
-        dc.DrawRoundedRectangle(BubbleBrush, new Pen(BubbleBorderBrush, 1.0), new Rect(x, y, w, h), 9, 9);
-        dc.DrawText(formatted, new Point(x + (w - formatted.Width) / 2, y + (h - formatted.Height) / 2));
-        dc.Pop();
-    }
-
-    private static BitmapImage GetBongoBitmap(string name)
-    {
-        if (BongoBitmaps.TryGetValue(name, out BitmapImage? cached)) return cached;
-        var image = new BitmapImage();
-        image.BeginInit();
-        image.UriSource = new Uri($"pack://application:,,,/data/bongocat/{name}.png", UriKind.Absolute);
-        image.CacheOption = BitmapCacheOption.OnLoad;
-        image.EndInit();
-        image.Freeze();
-        BongoBitmaps[name] = image;
-        return image;
     }
 
     private void DrawPetAccessories(DrawingContext dc, double width, double height)
@@ -1469,10 +989,8 @@ internal sealed class CatPetView : FrameworkElement
 
     private void DrawScarf(DrawingContext dc, double width, double height)
     {
-        double neckY = _skin == CatPetSkin.BongoCat ? height * 0.46
-            : _skin == CatPetSkin.PixelCat ? height * 0.50
-            : IsKuroSkin(_skin) ? height * 0.55 : height * 0.60;
-        double bandW = width * (_skin == CatPetSkin.BongoCat ? 0.50 : 0.58);
+        double neckY = _skin == CatPetSkin.PixelCat ? height * 0.50 : height * 0.60;
+        double bandW = width * 0.58;
         double bandH = Math.Max(7, height * 0.07);
         double x = width * 0.5 - bandW / 2;
         var fill = new LinearGradientBrush(
@@ -2854,16 +2372,13 @@ internal sealed class CatPetView : FrameworkElement
         public string Mouth = "#FFB89B82";
         public string Blush = "#66F4A9A2";
         public string Eye = "#FF4B3B33";
-        public string? Pupil;
         public string? TailColor;
-        public string? HeadPatch;
         public string? FaceMask;
         public string? CheekPuff;
         public string? Beak;
         public string? FootColor;
         public FlatEarKind Ear = FlatEarKind.Cat;
         public FlatTailKind Tail = FlatTailKind.CurlLeft;
-        public bool Whiskers;
         public bool HeadStripes = true;
         public bool HeadSpikes;
         public bool FlapArms;
@@ -2919,38 +2434,6 @@ internal sealed class CatPetView : FrameworkElement
                 Fur = "#FFF6D7A5", Belly = "#FFFFF9EE", Outline = "#FFC29A6B", InnerEar = "#FFF5B9B0",
                 CheekPuff = "#FFFFF9EE", Nose = "#FFF29AA8", Mouth = "#FFC29A6B", Blush = "#88F4A9A2",
                 Ear = FlatEarKind.Bear, Tail = FlatTailKind.Round, HeadStripes = false,
-            },
-            [CatPetSkin.BongoCat] = new FlatLook
-            {
-                Fur = "#FFFFF9F4", Belly = "#FFFFFFFF", Outline = "#FFBFA28A", InnerEar = "#FFF4C9AC",
-                HeadPatch = "#FF4D4956", TailColor = "#FF4D4956", Nose = "#FFF29AA8", Mouth = "#FFB89B82",
-                Ear = FlatEarKind.Cat, Tail = FlatTailKind.CurlLeft, HeadStripes = false,
-            },
-            [CatPetSkin.KuroBlack] = new FlatLook
-            {
-                Fur = "#FF3A3742", Belly = "#FF45414F", Outline = "#FF24212B", InnerEar = "#FFC98F98",
-                Stripe = "#FF4A4654", Nose = "#FFE8A0AA", Mouth = "#FFC9C2CC", Eye = "#FFF2DA74",
-                Pupil = "#FF2B2833", Blush = "#55E58F9B", TailColor = "#FF3A3742", HeadStripes = false,
-                Whiskers = true,
-            },
-            [CatPetSkin.KuroOrangeWhite] = new FlatLook
-            {
-                Fur = "#FFFFF8EF", Belly = "#FFFFFFFF", Outline = "#FFBFA28A", InnerEar = "#FFF4C9AC",
-                HeadPatch = "#FFF2B27A", TailColor = "#FFF2B27A", Nose = "#FFF29AA8", Mouth = "#FFB89B82",
-                Ear = FlatEarKind.Cat, Tail = FlatTailKind.CurlLeft, HeadStripes = false,
-            },
-            [CatPetSkin.KuroShorthair] = new FlatLook
-            {
-                Fur = "#FFD5D9DC", Belly = "#FFFFF8EF", Outline = "#FF8E979E", InnerEar = "#FFF4C9AC",
-                Stripe = "#FF9AA0A6", FaceMask = "#FFFFF8EF", Nose = "#FFF29AA8", Mouth = "#FF8E979E",
-                Ear = FlatEarKind.Cat, Tail = FlatTailKind.CurlLeft, TailColor = "#FFD5D9DC", Whiskers = true,
-            },
-            [CatPetSkin.KuroSiamese] = new FlatLook
-            {
-                Fur = "#FFF7EFE3", Belly = "#FFFFFBF4", Outline = "#FFB9A58F", InnerEar = "#FF8A6A5A",
-                HeadPatch = "#FF6B5145", TailColor = "#FF6B5145", FootColor = "#FF6B5145",
-                Nose = "#FF8A6A5A", Mouth = "#FF9A8471", Eye = "#FF6FAFD4", Pupil = "#FF2B2833",
-                Ear = FlatEarKind.Cat, Tail = FlatTailKind.CurlLeft, HeadStripes = false,
             },
             [CatPetSkin.PixelCat] = new FlatLook
             {
@@ -3776,18 +3259,6 @@ internal sealed class CatPetView : FrameworkElement
             dc.DrawEllipse(puff, null, new Point(40, 72), 12, 10);
             dc.DrawEllipse(puff, null, new Point(80, 72), 12, 10);
         }
-        if (look.HeadPatch != null)
-        {
-            var headGeo = new EllipseGeometry(new Point(60, 60), 33, 29);
-            dc.PushClip(headGeo);
-            if (_skin == CatPetSkin.KuroSiamese)
-                dc.DrawEllipse(Br(look.HeadPatch), null, new Point(60, 56), 25, 20);
-            else if (_skin == CatPetSkin.KuroOrangeWhite)
-                dc.DrawEllipse(Br(look.HeadPatch), null, new Point(84, 40), 25, 22);
-            else
-                dc.DrawEllipse(Br(look.HeadPatch), null, new Point(40, 40), 24, 22);
-            dc.Pop();
-        }
         if (look.HeadStripes)
         {
             Pen stripePen = Pn(look.Stripe, 4.0);
@@ -3808,12 +3279,6 @@ internal sealed class CatPetView : FrameworkElement
             Brush eye = Br(look.Eye);
             dc.DrawEllipse(eye, null, new Point(46, 62), 4.4, 5.3);
             dc.DrawEllipse(eye, null, new Point(74, 62), 4.4, 5.3);
-            if (look.Pupil != null)
-            {
-                Brush pupil = Br(look.Pupil);
-                dc.DrawEllipse(pupil, null, new Point(46 + _lookX * 1.0, 62 + _lookY * 0.9), 1.9, 2.8);
-                dc.DrawEllipse(pupil, null, new Point(74 + _lookX * 1.0, 62 + _lookY * 0.9), 1.9, 2.8);
-            }
             dc.DrawEllipse(WhiteBrush, null, new Point(47.4 + _lookX * 0.8, 60.4 + _lookY * 0.8), 1.5, 1.5);
             dc.DrawEllipse(WhiteBrush, null, new Point(75.4 + _lookX * 0.8, 60.4 + _lookY * 0.8), 1.5, 1.5);
         }
@@ -3843,14 +3308,6 @@ internal sealed class CatPetView : FrameworkElement
             dc.DrawGeometry(null, mouth, ArcGeometry(new Point(60, 70), new Point(63.5, 74.5), new Point(66.5, 71.5)));
         }
 
-        if (look.Whiskers)
-        {
-            Pen whisker = Pn(look.Outline, 1.2);
-            dc.DrawLine(whisker, new Point(30, 64), new Point(18, 62));
-            dc.DrawLine(whisker, new Point(30, 69), new Point(19, 71));
-            dc.DrawLine(whisker, new Point(90, 64), new Point(102, 62));
-            dc.DrawLine(whisker, new Point(90, 69), new Point(101, 71));
-        }
         dc.Pop();
         dc.Pop();
 
@@ -4892,22 +4349,6 @@ internal sealed class CatPetView : FrameworkElement
         }
         g.Freeze();
         return g;
-    }
-
-    private void DrawKuroKeyBubble(DrawingContext dc, string text, double alpha, double age)
-    {
-        double ppd = VisualTreeHelper.GetDpi(this).PixelsPerDip;
-        var formatted = new FormattedText(text, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight,
-            UiTypeface, 12.5, WhiteBrush, ppd);
-        double w = Math.Max(26, formatted.Width + 16);
-        double h = 19;
-        double x = 70 - w / 2;
-        double y = Math.Max(0.5, 2 - age * 4);
-        double opacity = Math.Clamp(alpha * 1.6, 0, 1);
-        dc.PushOpacity(opacity);
-        dc.DrawRoundedRectangle(BubbleBrush, new Pen(BubbleBorderBrush, 1.0), new Rect(x, y, w, h), 9, 9);
-        dc.DrawText(formatted, new Point(x + (w - formatted.Width) / 2, y + (h - formatted.Height) / 2));
-        dc.Pop();
     }
 
     private void DrawText(DrawingContext dc, string text, double x, double y, double fontSize, Brush brush, double opacity)

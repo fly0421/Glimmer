@@ -602,8 +602,7 @@ public sealed class CatPetWindow : Window
         Wake();
     }
 
-    private bool IsCatSkin => _skin is CatPetSkin.WhiteCat or CatPetSkin.BongoCat or CatPetSkin.PixelCat
-        or CatPetSkin.KuroBlack or CatPetSkin.KuroOrangeWhite or CatPetSkin.KuroShorthair or CatPetSkin.KuroSiamese
+    private bool IsCatSkin => _skin is CatPetSkin.WhiteCat or CatPetSkin.PixelCat
         or CatPetSkin.CloudCat or CatPetSkin.CreamCat or CatPetSkin.CompanionCat;
 
     private string PickPetLine(bool doubleClick)
@@ -759,11 +758,6 @@ public sealed class CatPetWindow : Window
         CatPetSkin.Penguin => "小企鹅",
         CatPetSkin.Dino => "小恐龙",
         CatPetSkin.Hamster => "小仓鼠",
-        CatPetSkin.BongoCat => "Bongo 奶牛猫",
-        CatPetSkin.KuroBlack => "Kuro 小黑猫",
-        CatPetSkin.KuroOrangeWhite => "Kuro 橘白猫",
-        CatPetSkin.KuroShorthair => "Kuro 美短",
-        CatPetSkin.KuroSiamese => "Kuro 暹罗猫",
         CatPetSkin.PixelCat => "蓝灰猫",
         CatPetSkin.CloudCat => "云朵白猫",
         CatPetSkin.CreamCat => "奶油橘猫",
@@ -1316,7 +1310,7 @@ public sealed class CatPetWindow : Window
         if (vk is 0x12 or 0xA4 or 0xA5) return true; // Alt
         if (vk is 0x5B or 0x5C) return true;          // Win
         if (vk is 0x14 or 0x90 or 0x91) return true;  // CapsLock / NumLock / ScrollLock
-        if (_skin != CatPetSkin.BongoCat && vk is 0x10 or 0x11 or 0xA0 or 0xA1 or 0xA2 or 0xA3)
+        if (vk is 0x10 or 0x11 or 0xA0 or 0xA1 or 0xA2 or 0xA3)
             return true;
         return false;
     }

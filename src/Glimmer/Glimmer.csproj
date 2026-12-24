@@ -87,17 +87,10 @@
     <Resource Include="data\ribbons\*.png" />
     <Resource Include="data\confetti\*.png" />
     <Resource Include="data\neonrain\*.png" />
-    <Resource Include="data\bongocat\*.png" />
     <Resource Include="data\wallpapers\*.jpg" />
     <Resource Include="data\wallpapers\*.png" />
     <Resource Include="data\wallpaper-thumbs\*.jpg" />
     <EmbeddedResource Include="data\sounds\*.wav" LogicalName="Glimmer.Audio.%(Filename).wav" />
-    <Content Include="data\sounds\ATTRIBUTION.txt" Link="licenses\ambient-rain.txt"
-             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
-    <Content Include="data\bongocat\LICENSE.txt" Link="licenses\bongocat-mit.txt"
-             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
-    <Content Include="data\bongocat\KUROCAT_LICENSE.txt" Link="licenses\kurocat-mit.txt"
-             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>
 
   <ItemGroup>
